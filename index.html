@@ -56,6 +56,10 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 .save{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .save .ob{padding:14px;margin:0}
 #info{display:block;margin-top:6px;font-size:11px;color:var(--mute)}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));overflow:auto}
+#ov.show{display:flex}
+#ov img{width:100%;max-height:60vh;object-fit:contain;border-radius:16px;-webkit-touch-callout:default}
+#ov .n{font-size:12px;color:var(--mute);text-align:center;line-height:1.5}
 </style>
 </head>
 <body>
@@ -101,6 +105,12 @@ input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-we
 </div>
 <span id="info">PNG is lossless · JPEG saves at maximum quality.</span>
 
+<div id="ov">
+  <button class="ob fill" id="tophotos" style="padding:16px;font-size:14px">Save to Photos</button>
+  <img id="ovimg" alt="Final photo">
+  <div class="n">If the share sheet doesn't show it: press and hold the photo, then tap <b>Save to Photos</b> / <b>Add to Photos</b>.</div>
+  <button class="ob" id="ovclose">Close</button>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -219,17 +229,30 @@ cv.onpointermove=e=>{if(!drag)return;const p=pt(e),L=layers[sel];
   L.x=(p.x-drag.dx)/cv.width;L.y=(p.y-drag.dy)/cv.height;draw()};
 cv.onpointerup=cv.onpointercancel=()=>{drag=null};
 
+let outFile=null,outUrl=null;
 async function save(type){
   if(!img){$('info').textContent='Choose a photo first.';return}
+  $('info').textContent='Preparing…';
   draw(false);
   const blob=await new Promise(r=>cv.toBlob(r,type,1));
   draw(true);
-  const file=new File([blob],'punjabi-photo.'+(type==='image/png'?'png':'jpg'),{type});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
-  }
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+  if(!blob){$('info').textContent='Could not create image (too large?).';return}
+  outFile=new File([blob],'punjabi-photo.'+(type==='image/png'?'png':'jpg'),{type});
+  if(outUrl)URL.revokeObjectURL(outUrl);
+  outUrl=URL.createObjectURL(blob);
+  $('ovimg').src=outUrl;
+  $('ov').classList.add('show');
+  $('info').textContent='Ready.';
 }
+$('tophotos').onclick=()=>{
+  if(!outFile)return;
+  if(navigator.canShare&&navigator.canShare({files:[outFile]})){
+    navigator.share({files:[outFile]}).catch(()=>{});
+  }else{
+    const a=document.createElement('a');a.href=outUrl;a.download=outFile.name;a.click();
+  }
+};
+$('ovclose').onclick=()=>$('ov').classList.remove('show');
 $('png').onclick=()=>save('image/png');
 $('jpg').onclick=()=>save('image/jpeg');
 draw();
