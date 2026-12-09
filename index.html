@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<title>Punjabi Type</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Punjabi Type">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9f0e4;--ink:#1d1d1b;--mute:#8d9389;--line:#1d1d1b;--on:#1d1d1b;--onfg:#e9f0e4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#161a15;--ink:#e6eee0;--mute:#7b8476;--line:#e6eee0;--on:#e6eee0;--onfg:#161a15;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px "Space Mono",ui-monospace,Menlo,monospace;
+  padding:max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+h1{font:400 40px/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:10px 0 18px}
+.lbl{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.mute{color:var(--mute)}
+.box{border:1px solid var(--line);border-radius:26px;padding:14px}
+.pill{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin:14px 0}
+.pill .val{font-size:30px;white-space:nowrap}
+.pill .msg{flex:1;font-size:12px;line-height:1.3}
+.rb{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);font:inherit;font-size:18px;line-height:1;padding:0;cursor:pointer}
+.ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;
+  background:conic-gradient(var(--ink) calc(var(--p)*1%),var(--mute) 0) }
+.ring span{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.cv{padding:8px;border-radius:22px;margin:0 0 14px}
+canvas{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:16px;touch-action:none;background:rgba(127,127,127,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.card h3{margin:0;font-weight:700;font-size:12px;text-transform:uppercase}
+.card .v{font-size:20px;margin:12px 0 4px;word-break:break-word}
+.card .s{font-size:11px;color:var(--mute);min-height:28px}
+.ob{display:block;width:100%;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:12px;text-transform:uppercase;padding:9px;text-align:center;cursor:pointer;margin-top:8px}
+.ob.fill{background:var(--on);color:var(--onfg)}
+input[type=file]{display:none}
+.head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 6px}
+.head button{background:none;border:0;color:var(--ink);font:inherit;font-size:12px;text-transform:uppercase;cursor:pointer;padding:4px 0}
+.list{border-top:1px solid var(--line)}
+.rowi{display:grid;grid-template-columns:1fr auto 64px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rowi.sel{font-weight:700}
+.rowi .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}
+.tg{width:60px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--on);color:var(--onfg);position:relative;font:inherit;font-size:11px;cursor:pointer;padding:0}
+.tg i{position:absolute;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:left .15s}
+.tg b{position:absolute;top:7px;font-weight:400}
+.tg.on i{left:32px}.tg.on b{left:9px}
+.tg.off i{left:2px}.tg.off b{right:8px}
+textarea{width:100%;min-height:80px;padding:12px 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;margin:12px 0;resize:vertical}
+.ctl{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctl:first-of-type{border-top:1px solid var(--line)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:1px;background:var(--line);outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+input[type=color]{-webkit-appearance:none;width:44px;height:26px;border:1px solid var(--line);border-radius:999px;background:none;padding:2px}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:999px}
+.save{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.save .ob{padding:14px;margin:0}
+#info{display:block;margin-top:6px;font-size:11px;color:var(--mute)}
+</style>
+</head>
+<body>
+<h1>Punjabi<br>Type Studio</h1>
+
+<div class="box cv"><canvas id="cv" width="800" height="500"></canvas></div>
+
+<div class="pill">
+  <button class="rb" id="sm">−</button>
+  <span class="val" id="sv">8.0%</span>
+  <button class="rb" id="sp">+</button>
+  <span class="msg">Drag text on photo to move. Tap to select.</span>
+  <div class="ring" id="ring" style="--p:20"><span id="rp">20%</span></div>
+</div>
+
+<div class="two">
+  <div class="box card">
+    <h3>Photo</h3><div class="mute lbl" style="font-size:10px">Original quality</div>
+    <div class="v" id="pv">—</div><div class="s" id="ps">No photo</div>
+    <label class="ob fill">Choose<input type="file" id="photo" accept="image/*"></label>
+  </div>
+  <div class="box card">
+    <h3>Font</h3><div class="mute lbl" style="font-size:10px" id="fs">Not loaded</div>
+    <div class="v" id="fv">ਪੰਜਾਬੀ</div><div class="s" id="fn">.ttf .otf .woff2</div>
+    <label class="ob fill">Load file<input type="file" id="font"></label>
+  </div>
+</div>
+
+<div class="head"><button id="add">+ Add text</button><button id="del">Delete</button></div>
+<div class="list" id="list"></div>
+
+<textarea id="txt" placeholder="ਇੱਥੇ ਪੰਜਾਬੀ ਲਿਖੋ"></textarea>
+
+<div class="ctl lbl"><span>Size</span><input type="range" id="size" min="1" max="40" step="0.1" value="8"></div>
+<div class="ctl lbl"><span>Rotate</span><input type="range" id="rot" min="-180" max="180" value="0"></div>
+<div class="ctl lbl"><span>Colour</span><input type="color" id="col" value="#ffffff"></div>
+<div class="ctl lbl"><span>Outline</span><input type="range" id="olw" min="0" max="20" step="0.5" value="0"></div>
+<div class="ctl lbl"><span>Outline col.</span><input type="color" id="olc" value="#000000"></div>
+
+<div class="save">
+  <button class="ob fill" id="png">Save PNG</button>
+  <button class="ob fill" id="jpg">Save JPEG</button>
+</div>
+<span id="info">PNG is lossless · JPEG saves at maximum quality.</span>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const MAXPX=16777216;
+let img=null,layers=[],sel=-1,fam='sans-serif',drag=null;
+
+function newLayer(t){return{text:t||'ਪੰਜਾਬੀ',x:.5,y:.5,size:8,rot:0,col:'#ffffff',olw:0,olc:'#000000',vis:true}}
+
+function setFont(buf){
+  const ff=new FontFace('PunjabiCustom',buf);
+  return ff.load().then(()=>{document.fonts.add(ff);fam='PunjabiCustom';$('fv').style.fontFamily='"PunjabiCustom"';$('fs').textContent='Active';draw();renderList()});
+}
+function b64(buf){let s='',a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
+function unb64(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a.buffer}
+
+$('font').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const buf=await f.arrayBuffer();
+  try{await setFont(buf.slice(0));$('fn').textContent=f.name;
+    try{localStorage.setItem('pfont',b64(buf));localStorage.setItem('pfontname',f.name)}catch(_){}
+  }catch(_){$('fn').textContent='Unreadable font file'}
+};
+try{const s=localStorage.getItem('pfont');if(s)setFont(unb64(s)).then(()=>{$('fn').textContent=localStorage.getItem('pfontname')||'Saved font'}).catch(()=>{})}catch(_){}
+
+$('photo').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const b=await createImageBitmap(f,{imageOrientation:'from-image'});
+  let w=b.width,h=b.height,s=1;
+  if(w*h>MAXPX)s=Math.sqrt(MAXPX/(w*h));
+  cv.width=Math.floor(w*s);cv.height=Math.floor(h*s);img=b;
+  $('pv').textContent=`${w}×${h}`;
+  $('ps').textContent=s<1?`Scaled to ${cv.width}×${cv.height} (iOS canvas limit)`:'Full resolution kept';
+  if(!layers.length){layers.push(newLayer($('txt').value));sel=0}
+  draw();sync();renderList();
+};
+
+function metrics(L){
+  const px=L.size/100*cv.width;ctx.font=`${px}px "${fam}", sans-serif`;
+  const ls=L.text.split('\n'),lh=px*1.35;
+  return{px,ls,lh,w:Math.max(...ls.map(l=>ctx.measureText(l).width)),h:lh*ls.length};
+}
+function draw(ui=true){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(img){ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,cv.width,cv.height)}
+  else{ctx.fillStyle='#8d9389';ctx.font='32px "Space Mono",monospace';ctx.fillText('NO PHOTO YET',30,60)}
+  layers.forEach((L,i)=>{
+    if(!L.vis)return;
+    const m=metrics(L);
+    ctx.save();ctx.translate(L.x*cv.width,L.y*cv.height);ctx.rotate(L.rot*Math.PI/180);
+    ctx.font=`${m.px}px "${fam}", sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.lineJoin='round';ctx.fillStyle=L.col;ctx.strokeStyle=L.olc;ctx.lineWidth=L.olw/100*m.px;
+    m.ls.forEach((l,j)=>{const y=(j-(m.ls.length-1)/2)*m.lh;if(L.olw>0)ctx.strokeText(l,0,y);ctx.fillText(l,0,y)});
+    if(ui&&i===sel){ctx.strokeStyle='#e8590c';ctx.lineWidth=Math.max(2,cv.width/400);ctx.setLineDash([10,8]);ctx.strokeRect(-m.w/2-8,-m.h/2-8,m.w+16,m.h+16)}
+    ctx.restore();
+  });
+}
+function renderList(){
+  const el=$('list');el.innerHTML='';
+  layers.forEach((L,i)=>{
+    const r=document.createElement('div');r.className='rowi'+(i===sel?' sel':'');
+    const t=document.createElement('span');t.className='t';t.style.fontFamily=`"${fam}",sans-serif`;t.textContent=L.text.replace(/\n/g,' ');
+    const s=document.createElement('span');s.className='lbl';s.textContent=L.size.toFixed(1)+'%';
+    const g=document.createElement('button');g.className='tg '+(L.vis?'on':'off');g.innerHTML=`<b>${L.vis?'ON':'OFF'}</b><i></i>`;
+    g.onclick=e=>{e.stopPropagation();L.vis=!L.vis;draw();renderList()};
+    const right=document.createElement('span');right.style.cssText='display:contents';
+    r.append(t,s,g);r.onclick=()=>{sel=i;sync();draw();renderList()};el.append(r);
+  });
+}
+function sync(){
+  const L=layers[sel];if(!L)return;
+  $('txt').value=L.text;$('size').value=L.size;$('rot').value=L.rot;$('col').value=L.col;$('olw').value=L.olw;$('olc').value=L.olc;
+  stat();
+}
+function stat(){
+  const L=layers[sel];const v=L?L.size:0;
+  $('sv').textContent=v.toFixed(1)+'%';$('ring').style.setProperty('--p',v/40*100);$('rp').textContent=Math.round(v/40*100)+'%';
+}
+function upd(k,conv){return e=>{const L=layers[sel];if(!L)return;L[k]=conv?conv(e.target.value):e.target.value;draw();stat();renderList()}}
+$('txt').oninput=upd('text');$('size').oninput=upd('size',Number);$('rot').oninput=upd('rot',Number);
+$('col').oninput=upd('col');$('olw').oninput=upd('olw',Number);$('olc').oninput=upd('olc');
+function bump(d){const L=layers[sel];if(!L)return;L.size=Math.min(40,Math.max(1,L.size+d));$('size').value=L.size;draw();stat();renderList()}
+$('sm').onclick=()=>bump(-.5);$('sp').onclick=()=>bump(.5);
+$('add').onclick=()=>{layers.push(newLayer($('txt').value||undefined));sel=layers.length-1;draw();sync();renderList()};
+$('del').onclick=()=>{if(sel<0)return;layers.splice(sel,1);sel=layers.length-1;draw();sync();renderList();stat()};
+
+function pt(e){const r=cv.getBoundingClientRect(),k=Math.min(r.width/cv.width,r.height/cv.height);
+  const dw=cv.width*k,dh=cv.height*k,ox=(r.width-dw)/2,oy=(r.height-dh)/2;
+  return{x:(e.clientX-r.left-ox)/k,y:(e.clientY-r.top-oy)/k}}
+function hit(p){
+  for(let i=layers.length-1;i>=0;i--){
+    const L=layers[i];if(!L.vis)continue;
+    const m=metrics(L),a=-L.rot*Math.PI/180,dx=p.x-L.x*cv.width,dy=p.y-L.y*cv.height;
+    const rx=dx*Math.cos(a)-dy*Math.sin(a),ry=dx*Math.sin(a)+dy*Math.cos(a);
+    if(Math.abs(rx)<=m.w/2+20&&Math.abs(ry)<=m.h/2+20)return i;
+  }return -1;
+}
+cv.onpointerdown=e=>{const p=pt(e),i=hit(p);if(i<0)return;sel=i;sync();renderList();
+  drag={dx:p.x-layers[i].x*cv.width,dy:p.y-layers[i].y*cv.height};cv.setPointerCapture(e.pointerId);draw()};
+cv.onpointermove=e=>{if(!drag)return;const p=pt(e),L=layers[sel];
+  L.x=(p.x-drag.dx)/cv.width;L.y=(p.y-drag.dy)/cv.height;draw()};
+cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+
+async function save(type){
+  if(!img){$('info').textContent='Choose a photo first.';return}
+  draw(false);
+  const blob=await new Promise(r=>cv.toBlob(r,type,1));
+  draw(true);
+  const file=new File([blob],'punjabi-photo.'+(type==='image/png'?'png':'jpg'),{type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();
+}
+$('png').onclick=()=>save('image/png');
+$('jpg').onclick=()=>save('image/jpeg');
+draw();
+</script>
+</body>
+</html>
