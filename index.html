@@ -125,16 +125,32 @@ $('font').onchange=async e=>{
 };
 try{const s=localStorage.getItem('pfont');if(s)setFont(unb64(s)).then(()=>{$('fn').textContent=localStorage.getItem('pfontname')||'Saved font'}).catch(()=>{})}catch(_){}
 
+function loadImg(f){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(f),i=new Image();
+    i.onload=()=>res(i);
+    i.onerror=()=>rej(new Error('This image format is not supported by the browser'));
+    i.src=u;
+  });
+}
 $('photo').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  const b=await createImageBitmap(f,{imageOrientation:'from-image'});
-  let w=b.width,h=b.height,s=1;
-  if(w*h>MAXPX)s=Math.sqrt(MAXPX/(w*h));
-  cv.width=Math.floor(w*s);cv.height=Math.floor(h*s);img=b;
-  $('pv').textContent=`${w}×${h}`;
-  $('ps').textContent=s<1?`Scaled to ${cv.width}×${cv.height} (iOS canvas limit)`:'Full resolution kept';
-  if(!layers.length){layers.push(newLayer($('txt').value));sel=0}
-  draw();sync();renderList();
+  $('ps').textContent='Loading…';
+  try{
+    const i=await loadImg(f);
+    if(i.decode){try{await i.decode()}catch(_){}}
+    let w=i.naturalWidth,h=i.naturalHeight,s=1;
+    if(!w||!h)throw new Error('Empty image');
+    if(w*h>MAXPX)s=Math.sqrt(MAXPX/(w*h));
+    cv.width=Math.floor(w*s);cv.height=Math.floor(h*s);img=i;
+    $('pv').textContent=`${w}×${h}`;
+    $('ps').textContent=s<1?`Scaled to ${cv.width}×${cv.height} (iOS canvas limit)`:'Full resolution kept';
+    if(!layers.length){layers.push(newLayer($('txt').value));sel=0}
+    draw();sync();renderList();
+  }catch(err){
+    $('ps').textContent='Error: '+(err&&err.message||err);
+  }
+  e.target.value='';
 };
 
 function metrics(L){
